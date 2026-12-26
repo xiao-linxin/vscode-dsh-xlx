@@ -1,0 +1,121 @@
+{
+  "name": "dsh-xl-xlx",
+  "displayName": "DSH XLX",
+  "description": "在 VS Code 侧栏中使用 DSH：与本机 DSH Host 共用同一内核和会话，无需复制登录 token。",
+  "version": "0.3.0",
+  "publisher": "xiaolinxin",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#2563EB",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiao-linxin/vscode-dsh-xlx.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xiao-linxin/vscode-dsh-xlx/issues"
+  },
+  "homepage": "https://github.com/xiao-linxin/vscode-dsh-xlx#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek",
+    "deepseek-harness",
+    "sidebar",
+    "webview",
+    "openvsx"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onView:dshWebui.view",
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "check": "node --check extension.js && node --test \"test/*.test.js\"",
+    "test": "node --test \"test/*.test.js\"",
+    "scan:secrets": "node scripts/scan-secrets.mjs --strict"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dshWebui",
+          "title": "DSH XLX",
+          "icon": "media/dsh.svg"
+        }
+      ]
+    },
+    "views": {
+      "dshWebui": [
+        {
+          "type": "webview",
+          "id": "dshWebui.view",
+          "name": "DSH XLX"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "dshWebui.openInBrowser",
+        "title": "在浏览器中打开 DSH",
+        "category": "DSH XLX"
+      },
+      {
+        "command": "dshWebui.restart",
+        "title": "重启本地代理",
+        "category": "DSH XLX"
+      },
+      {
+        "command": "dshWebui.showLog",
+        "title": "显示日志",
+        "category": "DSH XLX"
+      }
+    ],
+    "configuration": {
+      "title": "DSH XLX",
+      "properties": {
+        "dshWebui.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "激活扩展时自动启动本地代理。"
+        },
+        "dshWebui.listenPort": {
+          "type": "number",
+          "default": 7411,
+          "minimum": 1,
+          "maximum": 65531,
+          "description": "本地代理监听端口（只绑 127.0.0.1）。被占用时自动顺延到下一个空闲端口，最多尝试 5 个。"
+        },
+        "dshWebui.upstreamPort": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 65535,
+          "description": "DSH Host 端口。0 = 自动从 DSH 配置、日志与常见端口探测（推荐）。"
+        },
+        "dshWebui.cookieDays": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 3650,
+          "description": "自铸认证 cookie 的有效期（天），每次启动代理时重新签发。"
+        },
+        "dshWebui.autoRecover": {
+          "type": "boolean",
+          "default": true,
+          "description": "DSH 桌面端重启后端口会变。开启时：上游失联（含 watchdog 探测失败、代理转发报错）会自动重新发现端口、重铸 cookie 并重建代理；DSH 还没起来则每 10 秒重试。"
+        }
+      }
+    }
+  }
+}

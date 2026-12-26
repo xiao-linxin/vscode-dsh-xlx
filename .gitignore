@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.vscode-test/
+.dsh-project-memory/
+.dsh/
+*.vsix
+*.vsix.zip
+*.log
+.env
+.env.*
+.secrets*
+.credentials*
+*.pem
+*.key
+.DS_Store
+Thumbs.db
